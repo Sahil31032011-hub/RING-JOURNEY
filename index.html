@@ -84,7 +84,7 @@ $("oval").style.left=lerp(mob?16:734,fullX,c)+"px";$("oval").style.top=lerp(mob?
 const hs=mob?560/2048:1010/2048,hx=mob?-10:-20,hy=mob?360:-40,rise=cubic(sub(D,.06,.5)),settle=inout(sub(D,.64,.86)),startX=mob?-(1360*hs-390)/2:-(1360*hs-1440)/2,handX=lerp(startX,hx,settle),handY=lerp(hy+(mob?260:360)*(1-rise),hy,settle),handW=1360*hs*lerp(.8,1,settle),handH=2048*hs*lerp(.8,1,settle);
 [$("handBare"),$("handRinged")].forEach(e=>{e.style.left=handX+"px";e.style.top=handY+"px";e.style.width=handW+"px";e.style.height=handH+"px"});
 const land=sub(D,.78,.88);$("handBare").style.opacity=pos<3?0:1;$("handRinged").style.opacity=pos<3?0:land;
-const finger={x:handX+856*hs*lerp(.8,1,settle),y:handY+782*hs*lerp(.8,1,settle)},t=cubic(sub(D,0,.78)),ringY=lerp(mob?195:220,finger.y,t)-Math.sin(Math.PI*t)*(mob?34:88);place($("ringTwo"),lerp(mob?195:720,finger.x,t),ringY,lerp(mob?100:120,80*hs*lerp(.8,1,settle),t),1016,997,1732,sub(D,0,.025)*(1-land),Y[2]/s);$("ringTwo").style.transform="rotate("+lerp(-22,0,t)+"deg)";
+const finger={x:handX+856*hs*lerp(.8,1,settle),y:handY+782*hs*lerp(.8,1,settle)},t=cubic(sub(D,0,.78)),ringY=lerp(mob?195:220,finger.y,t)-Math.sin(Math.PI*t)*(mob?34:88);place($("ringTwo"),lerp(mob?195:720,finger.x,t),ringY,lerp(mob?100:120,80*hs*lerp(.8,1,settle),t),1016,997,1732,sub(D,0,.025)*(1-land),Y[3]/s);$("ringTwo").style.transform="rotate("+lerp(-22,0,t)+"deg)";
 $("copy").style.opacity=cubic(sub(D,.80,.92));$("copy").style.transform="translateY("+(24*(1-cubic(sub(D,.80,.92)))+"px)");$("rule").style.opacity=cubic(sub(D,.88,1));
 if(pos<3){$("copy").style.opacity=0;$("rule").style.opacity=0;$("ringTwo").style.opacity=0}
 if(pos<2){$("royal").style.opacity=0;$("oval").style.opacity=0}
