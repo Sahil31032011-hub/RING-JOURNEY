@@ -45,7 +45,7 @@ body{font-family:"Playfair Display",Georgia,serif;-webkit-font-smoothing:antiali
 <section class="sec dark" id="sec0"><div class="frame"><div class="ghost" id="ghost">Sapphires</div><div class="tagline" id="tagline"><span>Rare blue sapphires, yours</span></div><button class="round-next" id="nextHero" aria-label="Continue"><svg viewBox="0 0 24 24"><path d="M12 3v17m-7-6 7 7 7-7"/></svg></button><button class="cart-pill">Add to Cart</button></div></section>
 <section class="sec light" id="sec1"><div class="frame">
 <div class="category-list"><div class="category-row"><span>Sapphire Pendants.</span><i></i></div><div class="category-row"><span>Oval Solitaires.</span><i></i></div><div class="category-row"><span>Engagement Settings.</span><i></i></div><div class="category-row"><span>Tennis Bracelet.</span><i></i></div><div class="category-row"><span>Halo Diamond Studs.</span><i></i></div><div class="category-row"><span>Halo Pendant.</span><i></i></div><div class="category-row"><span>Bridal Bands.</span><i></i></div><div class="category-row"><span>Private Viewing Rooms.</span><i></i></div><div class="category-row"><span>Gift Collections.</span><i></i></div></div>
-<img class="box-image" id="boxImage" alt="Open navy velvet ring box"><div class="headline" id="headline"><span class="headline-line ink">BRILLI</span><span class="headline-line ink">ANCE</span><span class="headline-line blue">IN B</span><span class="headline-line blue">LUE <span style="color:var(--ink)">FOR</span></span><span class="headline-line ink">YOU.</span></div>
+<img class="box-image" id="boxImage" alt="Open navy velvet ring box"><div class="headline" id="headline"><span class="headline-line ink">BRILLI</span><span class="headline-line ink">ANCE</span><span class="headline-line blue">IN B</span><span class="headline-line blue">LUE <span id="forWord" style="--target:var(--ink);color:var(--grey)">FOR</span></span><span class="headline-line ink">YOU.</span></div>
 </div></section>
 <section class="sec dark" id="sec2"><div class="frame">
 <article class="product-card royal" id="royal"><div class="card-title"><h3>Royal</h3><p>Halo Setting</p></div><div class="card-photo"></div></article>
@@ -61,7 +61,7 @@ const raw={ring:"https://d8j0ntlcm91z4.cloudfront.net/user_38xzZboKViGWJOttwIXH0
 const img=(url,w)=>"https://images.higgs.ai/?default=1&output=webp&url="+encodeURIComponent(url)+"&w="+w+"&q=85";
 const $=id=>document.getElementById(id);
 $("heroImg").src=img(raw.ring,1600);$("reflection").src=img(raw.ring,1600);$("boxImage").src=img(raw.box,1200);$("lip").src=img(raw.box,1200);$("travel").src=img(raw.ring,1600);$("ringTwo").src=img(raw.oval,1600);$("handBare").src=img(raw.bare,1360);$("handRinged").src=img(raw.hand,1360);
-document.querySelectorAll(".card-photo").forEach(el=>el.style.backgroundImage="url('"+img(raw.cards,2048)+"')");
+const cardsSrc=img(raw.cards,2048),cardsPreload=new Image();cardsPreload.src=cardsSrc;document.querySelectorAll(".card-photo").forEach(el=>el.style.backgroundImage="url('"+cardsSrc+"')");
 const secs=[$("sec0"),$("sec1"),$("sec2"),$("sec3")],reduced=matchMedia("(prefers-reduced-motion: reduce)").matches;
 let W=1440,H=900,s=1,ox=0,oy=0,mob=false,pos=0,enabled=false,busy=false,queue=0,lastStart=0,wheelArmed=true,wheelTimer=0,touchY=null;
 const clamp=v=>Math.max(0,Math.min(1,v)),sub=(u,a,b)=>clamp((u-a)/(b-a)),cubic=t=>1-Math.pow(1-t,3),quad=t=>1-Math.pow(1-t,2),expo=t=>t===0?0:1-Math.pow(2,-10*t),inout=t=>t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2,lerp=(a,b,t)=>a+(b-a)*t;
@@ -77,7 +77,7 @@ const heroFade=1-sub(A,.025,.19);$("hero").style.opacity=enabled?heroFade:0;$("h
 $("nav").style.opacity=pos<.25?1-pos/.25:pos>=2&&pos<3?c:0;$("nav").style.pointerEvents=enabled&&(pos<.01||Math.abs(pos-2)<.01)?"auto":"none";
 const travelY=lerp(hero.y,boxStone.y,r)-Math.sin(Math.PI*r)*(mob?34:92);place($("travel"),lerp(hero.x,boxStone.x,r),travelY,lerp(heroW,boxW,r),1013,800,1772,(pos<2?sub(A,.025,.19):0),Y[1]/s);$("travel").style.opacity=sub(A,.025,.19)*(1-sub(A,.88,.98));$("travel").style.transform="rotate("+(lerp(0,8,r))+"deg)";
 $("lip").style.left=box.x+"px";$("lip").style.top=(box.y+Y[1]/s)+"px";$("lip").style.width=box.w+"px";$("lip").style.height=box.w+"px";$("lip").style.opacity=sub(r,.8,.97);
-$("headline").querySelectorAll(".headline-line").forEach((e,i)=>{const t=sub(A,.6+.06*i,.76+.06*i);e.style.opacity=sub(A,.57,.60);e.style.color="color-mix(in srgb,"+getComputedStyle(e).getPropertyValue("--target").trim()+" "+(t*100)+"%,#b9c0cf)"});
+$("headline").querySelectorAll(".headline-line").forEach((e,i)=>{const t=sub(A,.6+.06*i,.76+.06*i);e.style.opacity=sub(A,.57,.60);e.style.color="color-mix(in srgb,"+getComputedStyle(e).getPropertyValue("--target").trim()+" "+(t*100)+"%,#b9c0cf)"});$("forWord").style.color="color-mix(in srgb,var(--ink) "+(sub(A,.78,.94)*100)+"%,#b9c0cf)";
 document.querySelectorAll(".category-row").forEach((e,i)=>{const t=cubic(sub(A,.66+.02*i,.84+.02*i));e.style.opacity=t;e.style.transform="translateY("+(14*(1-t))+"px)"});
 const cardsVisible=pos>=1.9&&pos<4;$("sec2").style.visibility=cardsVisible?"visible":"hidden";const fullX=-ox/s,fullY=-oy/s,fullW=innerWidth/s,fullH=innerHeight/s;
 $("royal").style.transform="translateX("+(-(mob?414:747)*c)+"px)";$("royal").style.opacity=1-c;
@@ -85,7 +85,7 @@ $("oval").style.left=lerp(mob?16:734,fullX,c)+"px";$("oval").style.top=lerp(mob?
 const hs=mob?560/2048:1010/2048,hx=mob?-10:-20,hy=mob?360:-40,rise=cubic(sub(D,.06,.5)),settle=inout(sub(D,.64,.86)),handScale=lerp(.8,1,settle),startX=(W/2)-602*hs*.8,handX=lerp(startX,hx,settle),handY=lerp(hy+(mob?260:360)*(1-rise),hy,settle),handW=1360*hs*handScale,handH=2048*hs*handScale;
 [$("handBare"),$("handRinged")].forEach(e=>{e.style.left=handX+"px";e.style.top=handY+"px";e.style.width=handW+"px";e.style.height=handH+"px"});
 const land=sub(D,.5,.56);$("handBare").style.opacity=pos<3?0:1;$("handRinged").style.opacity=pos<3?0:land;
-const finger={x:handX+856*hs*handScale,y:handY+782*hs*handScale},t=cubic(sub(D,0,.52)),ringY=lerp(mob?440:470,finger.y,t)-Math.sin(Math.PI*t)*(mob?34:88),photoRingWidth=(mob?430:1000)*676/1024,handRingWidth=(1732/700)*80*hs*handScale;place($("ringTwo"),lerp(mob?195:720,finger.x,t),ringY,lerp(photoRingWidth,handRingWidth,t),1016,997,1732,sub(D,0,.025)*(1-sub(D,.5,.56)),Y[3]/s);$("ringTwo").style.transform="rotate("+lerp(-22,0,t)+"deg)";
+const finger={x:handX+856*hs*handScale,y:handY+782*hs*handScale+Y[3]/s},t=cubic(sub(D,0,.52)),ringStartY=(mob?440:470)+Y[2]/s,ringY=lerp(ringStartY,finger.y,t)-Math.sin(Math.PI*t)*(mob?34:88),photoRingWidth=(mob?430:1000)*676/1024,handRingWidth=(1732/700)*80*hs*handScale;place($("ringTwo"),lerp(mob?195:720,finger.x,t),ringY,lerp(photoRingWidth,handRingWidth,t),1016,997,1732,sub(D,0,.025)*(1-sub(D,.5,.56)),0);$("ringTwo").style.transform="rotate("+lerp(-22,0,t)+"deg)";
 $("copy").style.opacity=cubic(sub(D,.80,.92));$("copy").style.transform="translateY("+(24*(1-cubic(sub(D,.80,.92)))+"px)");$("rule").style.opacity=cubic(sub(D,.88,1));
 if(pos<3){$("copy").style.opacity=0;$("rule").style.opacity=0;$("ringTwo").style.opacity=0}
 if(pos<2){$("royal").style.opacity=0;$("oval").style.opacity=0}
@@ -98,7 +98,7 @@ let previousWheelDelta=0;window.addEventListener("wheel",e=>{e.preventDefault();
 window.addEventListener("touchstart",e=>touchY=e.touches[0].clientY,{passive:true});window.addEventListener("touchmove",e=>{if(enabled)e.preventDefault()},{passive:false});window.addEventListener("touchend",e=>{if(touchY!==null){const dy=touchY-e.changedTouches[0].clientY;if(Math.abs(dy)>40)gesture(dy>0?1:-1);touchY=null}},{passive:true});
 window.addEventListener("keydown",e=>{if(["ArrowDown","PageDown"," "].includes(e.key)){e.preventDefault();gesture(1)}else if(["ArrowUp","PageUp"].includes(e.key)){e.preventDefault();gesture(-1)}});window.addEventListener("resize",layout);
 async function intro(){if(reduced){enabled=true;draw(0);["nav","tagline","nextHero","hero","ghost","glow"].forEach(id=>$(id).style.opacity=1);document.querySelector(".cart-pill").style.opacity=1;return}
-await Promise.race([Promise.all([document.fonts.ready,...[...document.images].map(i=>i.decode?.().catch(()=>{}))]),new Promise(r=>setTimeout(r,4000))]);
+await Promise.race([Promise.all([document.fonts.ready,cardsPreload.decode?.().catch(()=>{}),...[...document.images].map(i=>i.decode?.().catch(()=>{}))]),new Promise(r=>setTimeout(r,4000))]);
 const anim=(el,frames,duration,delay,easing)=>el.animate(frames,{duration,delay,easing:easing||"ease-out",fill:"forwards"});
 anim($("nav"),[{opacity:0},{opacity:1}],320,60);anim($("tagline"),[{opacity:0},{opacity:1}],320,100);anim($("nextHero"),[{opacity:0},{opacity:1}],320,140);anim(document.querySelector(".cart-pill"),[{opacity:0},{opacity:1}],320,180);
 anim($("hero"),[{opacity:0},{opacity:1}],170,450,"linear");anim($("hero"),[{transform:"translateY(8.5%)",filter:"brightness(.6)"},{transform:"translateY(0)",filter:"brightness(1)"}],620,600,"cubic-bezier(.33,1,.68,1)");
